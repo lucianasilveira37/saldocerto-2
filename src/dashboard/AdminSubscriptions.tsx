@@ -168,14 +168,13 @@ export default function AdminSubscriptions() {
     setSuccess('')
 
     try {
-      const { data, error } = await supabase.rpc(
-        'admin_manage_client_access',
-        {
-          p_user_id: client.id,
-          p_action: action,
-        },
-      )
-
+      const { error } = await supabase.rpc(
+  'admin_manage_client_access',
+  {
+    p_user_id: client.id,
+    p_action: action,
+  },
+)
       if (error) throw error
 
       setSuccess(
